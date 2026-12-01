@@ -7,8 +7,11 @@
 #define DEFAULT_RED_S       5
 #define DEFAULT_YELLOW_S    2
 #define DEFAULT_GREEN_S     3
-#define TIME_MIN_S          1      /* Min khi tuning (Ideas.pdf chưa nêu) */
-#define TIME_MAX_S          99
+/* Ràng buộc khi tuning: RED = YELLOW + GREEN, YELLOW >= 2, GREEN >= 3, RED <= 99
+ * (suy ra 5 <= RED <= 99 và YELLOW + GREEN <= 99) */
+#define TIME_MIN_YELLOW_S   2
+#define TIME_MIN_GREEN_S    3
+#define TIME_MAX_S          99     /* giới hạn trên của RED */
 #define MANUAL_YELLOW_MS    3000   /* đèn vàng đệm ở Manual (text = 3s, sơ đồ ghi 2s) */
 #define FSM_PERIOD_TICKS    5      /* FSM chạy mỗi 50 ms */
 
