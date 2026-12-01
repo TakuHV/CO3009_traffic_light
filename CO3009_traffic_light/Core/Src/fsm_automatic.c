@@ -51,11 +51,12 @@ static void draw_main(void)
     unsigned rem = (unsigned)getTimerRemainingSec(TMR_STATE), t1 = rem, t2 = rem;
     if (auto_state == AUTO_R1_G2)      t1 = rem + time_yellow;   /* đèn 1 đỏ: hết xanh rồi vàng của đường 2 */
     else if (auto_state == AUTO_G1_R2) t2 = rem + time_yellow;   /* đèn 2 đỏ: hết xanh rồi vàng của đường 1 */
-    /* Bố cục nằm ngang: hàng trên = chức năng 4 nút, hàng dưới = đèn 1, đèn 2 kèm số giây */
-    lcd_print_row(0, "MAN LCD TUN RST ");
-    snprintf(row, sizeof row, "1:%s%02u 2:%s%02u", traffic_name(traffic_get(1)), t1 % 100,
+    /* Hàng trên: đèn 1, đèn 2 kèm số giây, vd "1RED:05 2YEL:02"
+     * Hàng dưới: chức năng nút 1..4 */
+    snprintf(row, sizeof row, "1%s:%02u 2%s:%02u", traffic_name(traffic_get(1)), t1 % 100,
              traffic_name(traffic_get(2)), t2 % 100);
-    lcd_print_row(1, row);
+    lcd_print_row(0, row);
+    lcd_print_row(1, "MAN ENV TUN RST");
 }
 
 static void draw_env(void)
