@@ -44,6 +44,14 @@ void fsm_automatic_lights(void)
     }
 }
 
+/* Áp dụng thời gian mới NGAY: pha hiện tại chạy lại từ đầu với thời gian hiện hành.
+ * Màu đèn giữ nguyên nên không có chuyển xanh/đỏ đột ngột. Dùng cho RST và Save (Tuning). */
+void fsm_automatic_restart_phase(void)
+{
+    if (auto_state == AUTO_R1_G2 || auto_state == AUTO_G1_R2) setTimer(TMR_STATE, time_green * 1000UL);
+    else                                                      setTimer(TMR_STATE, time_yellow * 1000UL);
+}
+
 static void draw_main(void)
 {
     char row[24];
@@ -66,7 +74,8 @@ static void draw_env(void)
         int16_t t = dht20_get_temp_x10(), h = dht20_get_humi_x10();
         snprintf(row, sizeof row, "Temp: %s%d.%d C", (t < 0) ? "-" : "", abs(t) / 10, abs(t) % 10);
         lcd_print_row(0, row);
-        snprintf(row, sizeof row, "Humi: %d.%d %% [2]", h / 10, h % 10);
+        if (h >= 1000) snprintf(row, sizeof row, "Humi: 100.0%% [2]");          /* vừa 16 ký tự */
+        else           snprintf(row, sizeof row, "Humi: %d.%d %% [2]", h / 10, h % 10);
         lcd_print_row(1, row);
     } else {
         lcd_print_row(0, "Temp: --.- C");
@@ -91,6 +100,7 @@ void fsm_automatic_run(void)
         else if (h4) {
             char l1[24];
             global_reset_times();
+            fsm_automatic_restart_phase();          /* áp dụng ngay */
             snprintf(l1, sizeof l1, "R%u Y%u G%u", time_red, time_yellow, time_green);
             ui_popup("DEFAULT TIMES", l1, 1500);
         }
