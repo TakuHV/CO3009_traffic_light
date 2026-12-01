@@ -1,12 +1,12 @@
 #include "traffic_light.h"
 #include "main.h"
 
-/* Bảng tổ hợp {A, B}. GIẢ ĐỊNH - sửa theo bảng đo ở Bước 3.2 */
+/* Bảng tổ hợp {A, B}, suy ra từ quan sát thời gian đèn trên board thật */
 static const uint8_t code[4][2] = {
     [LIGHT_OFF]    = {0, 0},
-    [LIGHT_RED]    = {0, 1},
-    [LIGHT_GREEN]  = {1, 0},
-    [LIGHT_YELLOW] = {1, 1},
+    [LIGHT_RED]    = {1, 1},   /* đo thực tế: 11 = đỏ  */
+    [LIGHT_GREEN]  = {1, 0},   /* đo thực tế: 10 = xanh */
+    [LIGHT_YELLOW] = {0, 1},   /* đo thực tế: 01 = vàng */
 };
 
 static TrafficColor_t cur[3];

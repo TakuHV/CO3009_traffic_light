@@ -65,9 +65,6 @@ static void MX_I2C1_Init(void);
 static void MX_TIM2_Init(void);
 /* USER CODE BEGIN PFP */
 static void heartbeat_task(void);
-/* >>> TEST TAM THOI - XOA SAU KHI TEST XONG (1/2) <<< */
-void hw_test_run(void);      /* dinh nghia trong hw_test.c */
-/* >>> HET PHAN TEST (1/2) <<< */
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -107,12 +104,6 @@ int main(void)
   MX_I2C1_Init();
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
-  /* >>> TEST TAM THOI - XOA SAU KHI TEST XONG (2/2) <<<
-   * Chon bai test bang #define HW_TEST trong hw_test.c:
-   *   1 = mau den | 2 = nut nhan | 3 = I2C scan | 4 = LCD
-   * Muon chay chuong trinh chinh: XOA hoac comment dong duoi. */
-  hw_test_run();
-  /* >>> HET PHAN TEST (2/2) <<< */
 
   global_init();
   traffic_init();
