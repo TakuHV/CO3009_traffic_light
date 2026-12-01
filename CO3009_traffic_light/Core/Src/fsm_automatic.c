@@ -47,10 +47,14 @@ void fsm_automatic_lights(void)
 static void draw_main(void)
 {
     char row[24];
+    /* Thời gian còn lại của TỪNG đèn: đèn đang đỏ còn phải chờ thêm (xanh/vàng của đường kia) */
+    unsigned rem = (unsigned)getTimerRemainingSec(TMR_STATE), t1 = rem, t2 = rem;
+    if (auto_state == AUTO_R1_G2)      t1 = rem + time_yellow;   /* đèn 1 đỏ: hết xanh rồi vàng của đường 2 */
+    else if (auto_state == AUTO_G1_R2) t2 = rem + time_yellow;   /* đèn 2 đỏ: hết xanh rồi vàng của đường 1 */
+    /* Bố cục nằm ngang: hàng trên = chức năng 4 nút, hàng dưới = đèn 1, đèn 2 kèm số giây */
     lcd_print_row(0, "MAN LCD TUN RST ");
-    snprintf(row, sizeof row, "1:%s 2:%s  %02u", traffic_name(traffic_get(1)),
-             traffic_name(traffic_get(2)), (unsigned)getTimerRemainingSec(TMR_STATE));
-    row[15] = 's'; row[16] = 0;
+    snprintf(row, sizeof row, "1:%s%02u 2:%s%02u", traffic_name(traffic_get(1)), t1 % 100,
+             traffic_name(traffic_get(2)), t2 % 100);
     lcd_print_row(1, row);
 }
 
