@@ -91,6 +91,9 @@ void fsm_automatic_run(void)
         else if (h4) {
             char l1[24];
             global_reset_times();
+            /* áp dụng ngay: chạy lại trạng thái hiện tại với thời gian mặc định (màu đèn không đổi) */
+            if (auto_state == AUTO_R1_G2 || auto_state == AUTO_G1_R2) setTimer(TMR_STATE, time_green * 1000UL);
+            else                                                      setTimer(TMR_STATE, time_yellow * 1000UL);
             snprintf(l1, sizeof l1, "R%u Y%u G%u", time_red, time_yellow, time_green);
             ui_popup("DEFAULT TIMES", l1, 1500);
         }
