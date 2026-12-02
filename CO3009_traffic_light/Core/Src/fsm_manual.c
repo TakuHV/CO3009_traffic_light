@@ -43,8 +43,9 @@ static void draw(void)
         snprintf(sec, sizeof sec, "%02u", (unsigned)(getTimerRemainingSec(TMR_STATE) % 100));
     else
         snprintf(sec, sizeof sec, "--");                              /* chờ nhấn nút, không đếm */
-    /* Bố cục nằm ngang: hàng trên = 2 đèn (+ số giây), hàng dưới = chức năng nút 1 */
-    snprintf(row, sizeof row, "1:%s 2:%s  %ss", traffic_name(traffic_get(1)), traffic_name(traffic_get(2)), sec);
+    /* Cùng kiểu màn Auto: "1GRN:-- 2RED:--" (chờ nhấn) hoặc "1YEL:03 2RED:03" (vàng đệm) */
+    snprintf(row, sizeof row, "1%s:%s 2%s:%s", traffic_name(traffic_get(1)), sec,
+             traffic_name(traffic_get(2)), sec);
     lcd_print_row(0, row);
     lcd_print_row(1, "P=NEXT  HOLD=OUT");
 }

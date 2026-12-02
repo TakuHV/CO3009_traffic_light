@@ -7,9 +7,23 @@
 static sTask    SCH_tasks_G[SCH_MAX_TASKS];
 static uint8_t  SCH_count = 0;
 static uint32_t SCH_next_id = 1;
+static volatile uint32_t SCH_lost = 0;   /* tick đến khi task đầu đã tới hạn mà chưa được dispatch */
 
 #define ENTER_CRITICAL()  uint32_t _primask = __get_PRIMASK(); __disable_irq()
 #define EXIT_CRITICAL()   __set_PRIMASK(_primask)
+
+/* Trả các tick bị "giữ lại" cho các task phía sau (gọi trong vùng găng, sau khi bỏ task đầu).
+ * Một tick làm giảm thời gian tuyệt đối của mọi task chưa tới hạn = giảm Delay của
+ * phần tử đầu tiên có Delay > 0; nếu nhiều tick thì trải dần sang các phần tử sau. */
+static void apply_lost_ticks(void)
+{
+    for (uint8_t i = 0; SCH_lost > 0 && i < SCH_count; i++) {
+        uint32_t take = (SCH_tasks_G[i].Delay < SCH_lost) ? SCH_tasks_G[i].Delay : SCH_lost;
+        SCH_tasks_G[i].Delay -= take;
+        SCH_lost -= take;
+    }
+    if (SCH_count == 0) SCH_lost = 0;
+}
 
 /* gọi khi đang trong vùng găng */
 static void remove_at(uint8_t idx)
@@ -54,6 +68,7 @@ void SCH_Init(void)
     memset(SCH_tasks_G, 0, sizeof(SCH_tasks_G));
     SCH_count = 0;
     SCH_next_id = 1;
+    SCH_lost = 0;
     EXIT_CRITICAL();
 }
 
@@ -82,8 +97,13 @@ uint8_t SCH_Delete_Task(uint32_t taskID)
 void SCH_Update(void)   /* O(1) */
 {
     if (SCH_count == 0) return;
-    if (SCH_tasks_G[0].Delay > 0) SCH_tasks_G[0].Delay--;
-    if (SCH_tasks_G[0].Delay == 0) SCH_tasks_G[0].RunMe = 1;
+    if (SCH_tasks_G[0].Delay > 0) {
+        SCH_tasks_G[0].Delay--;
+        if (SCH_tasks_G[0].Delay == 0) SCH_tasks_G[0].RunMe = 1;
+    } else {
+        SCH_tasks_G[0].RunMe = 1;
+        SCH_lost++;          /* task đầu đã tới hạn nhưng chưa chạy: ghi nhận, không làm mất tick */
+    }
 }
 
 void SCH_Dispatch_Tasks(void)
@@ -97,6 +117,7 @@ void SCH_Dispatch_Tasks(void)
         }
         t = SCH_tasks_G[0];
         remove_at(0);
+        apply_lost_ticks();  /* trước khi thêm lại task chu kỳ: tick cũ không tính vào chu kỳ mới */
         EXIT_CRITICAL();
 
         if (t.pTask) t.pTask();
