@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Page-1" id="cObGquCBbhysIEGpffie">
-    <mxGraphModel dx="849" dy="718" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="291" pageHeight="413" math="0" shadow="0">
+    <mxGraphModel dx="1367" dy="941" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="291" pageHeight="413" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -163,14 +163,14 @@
         <mxCell id="uELyp_ZNDnLpWNIe8SAr-19" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="Y-R" vertex="1">
           <mxGeometry height="60" width="85" x="68.25" y="-10" as="geometry" />
         </mxCell>
-        <mxCell id="uELyp_ZNDnLpWNIe8SAr-50" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="2s" vertex="1">
+        <mxCell id="uELyp_ZNDnLpWNIe8SAr-50" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="3s" vertex="1">
           <mxGeometry height="30" width="60" x="138.25" y="-100" as="geometry" />
         </mxCell>
-        <mxCell id="uELyp_ZNDnLpWNIe8SAr-51" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="2s" vertex="1">
+        <mxCell id="uELyp_ZNDnLpWNIe8SAr-51" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="3s" vertex="1">
           <mxGeometry height="30" width="60" x="20.25" y="-10" as="geometry" />
         </mxCell>
         <mxCell id="uELyp_ZNDnLpWNIe8SAr-54" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="press1" vertex="1">
-          <mxGeometry height="30" width="60" x="100" y="70" as="geometry" />
+          <mxGeometry height="30" width="60" x="105" y="70" as="geometry" />
         </mxCell>
         <mxCell id="uELyp_ZNDnLpWNIe8SAr-63" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="press1" vertex="1">
           <mxGeometry height="30" width="60" x="200" y="20" as="geometry" />

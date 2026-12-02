@@ -4,7 +4,7 @@
 
 extern I2C_HandleTypeDef hi2c1;
 
-static uint16_t lcd_addr = (LCD_I2C_ADDR_7BIT << 1);   /* tự dò lại trong lcd_init() */
+static uint16_t lcd_addr = (LCD_I2C_ADDR_7BIT << 1);   
 #define LCD_ADDR  lcd_addr
 #define LCD_BL    0x08
 #define LCD_EN    0x04
@@ -32,7 +32,6 @@ static HAL_StatusTypeDef lcd_write(uint8_t data, uint8_t rs)
 void lcd_init(void)
 {
     HAL_Delay(50);
-    /* tự dò địa chỉ: thử 0x27 rồi 0x3F (backpack PCF8574 / PCF8574A) */
     {
         static const uint8_t cand[] = { LCD_I2C_ADDR_7BIT, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27,
                                         0x3A, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F };
