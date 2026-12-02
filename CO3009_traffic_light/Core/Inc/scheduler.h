@@ -19,5 +19,6 @@ uint32_t SCH_Add_Task(void (*pFunc)(void), uint32_t DELAY, uint32_t PERIOD); /* 
 uint8_t  SCH_Delete_Task(uint32_t taskID);                                    /* 1 = đã xoá */
 void     SCH_Update(void);          /* gọi trong ngắt timer, O(1) */
 void     SCH_Dispatch_Tasks(void);  /* gọi trong while(1) */
+uint32_t SCH_Get_Tick(void);        /* số tick đã trôi qua kể từ SCH_Init (đếm trong ngắt) */
 
 #endif
