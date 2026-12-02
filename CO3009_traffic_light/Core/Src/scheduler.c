@@ -8,6 +8,7 @@ static sTask    SCH_tasks_G[SCH_MAX_TASKS];
 static uint8_t  SCH_count = 0;
 static uint32_t SCH_next_id = 1;
 static volatile uint32_t SCH_lost = 0;   /* tick đến khi task đầu đã tới hạn mà chưa được dispatch */
+static volatile uint32_t SCH_tick = 0;   /* tổng số tick từ SCH_Init, dùng làm mốc thời gian cho software timer */
 
 #define ENTER_CRITICAL()  uint32_t _primask = __get_PRIMASK(); __disable_irq()
 #define EXIT_CRITICAL()   __set_PRIMASK(_primask)
@@ -69,6 +70,7 @@ void SCH_Init(void)
     SCH_count = 0;
     SCH_next_id = 1;
     SCH_lost = 0;
+    SCH_tick = 0;
     EXIT_CRITICAL();
 }
 
@@ -96,6 +98,7 @@ uint8_t SCH_Delete_Task(uint32_t taskID)
 
 void SCH_Update(void)   /* O(1) */
 {
+    SCH_tick++;          /* luôn đếm, kể cả khi danh sách rỗng */
     if (SCH_count == 0) return;
     if (SCH_tasks_G[0].Delay > 0) {
         SCH_tasks_G[0].Delay--;
@@ -104,6 +107,12 @@ void SCH_Update(void)   /* O(1) */
         SCH_tasks_G[0].RunMe = 1;
         SCH_lost++;          /* task đầu đã tới hạn nhưng chưa chạy: ghi nhận, không làm mất tick */
     }
+}
+
+/* Đọc 1 biến 32-bit là thao tác nguyên tử trên Cortex-M3 nên không cần vùng găng */
+uint32_t SCH_Get_Tick(void)
+{
+    return SCH_tick;
 }
 
 void SCH_Dispatch_Tasks(void)
