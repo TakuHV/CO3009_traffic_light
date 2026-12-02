@@ -35,8 +35,8 @@ Set the shield's power switch to **5V** (the LCD needs 5 V).
 ## Folder structure
 
 ```
-CO3009_traffic_light/                 repository root
-├── STM32CubeIDEproject/             
+co3009-traffic-light/                 (repository root)
+├── co3009-traffic-light/             STM32CubeIDE project
 │   ├── Core/
 │   │   ├── Inc/   global.h, scheduler.h, software_timer.h, button.h,
 │   │   │          traffic_light.h, lcd.h, dht20.h, ui.h,
@@ -47,9 +47,9 @@ CO3009_traffic_light/                 repository root
 │   ├── co3009-traffic-light.ioc
 │   └── STM32F103RBTX_FLASH.ld
 ├── docs/                             project documents and report
-├── diagrams/                         diagrams and images
 ├── .gitignore
 └── README.md
+
 ```
 
 ## Build and flash
