@@ -1,7 +1,17 @@
-# co3009-traffic-light
+# CO3009_traffic_light – Group 15
 
 Two-road traffic light system on the **XNUCLEO-F103RB** board (STM32F103RB) – course project for
 *Microprocessors – Microcontrollers (CO3009)*, Ho Chi Minh City University of Technology.
+
+**Group 15** – Class CC01 & CC02 – Instructor: Dr. Nguyễn Hòa Hưng
+
+| Member | Student ID | Main parts |
+|---|---|---|
+| Đào Hữu Vinh | 2453418 | Repository, LCD / UI, timing adjustment mode, diagrams, report |
+| Trần Nam Anh | 2452093 | CubeIDE / .ioc, hardware tests, traffic light, DHT20, automatic mode |
+| Cao Thiên | 2453192 | Scheduler, software timer, buttons, manual mode, mode dispatcher |
+
+Demo video: <https://drive.google.com/file/d/1A8NWMra0NZFEkMfAws-_kk-NM_-_a5Dn/view?usp=sharing>
 
 The system runs a cooperative scheduler (O(1) update, periodic and one-shot tasks) and three
 state machines: **Automatic**, **Manual** and **Timing adjustment**. Light states, remaining
@@ -35,18 +45,20 @@ Set the shield's power switch to **5V** (the LCD needs 5 V).
 ## Folder structure
 
 ```
-co3009-traffic-light/                 (repository root)
-├── co3009-traffic-light/             STM32CubeIDE project
+CO3009_traffic_light/                 repository root
+├── CO3009_traffic_light/             STM32CubeIDE project
 │   ├── Core/
 │   │   ├── Inc/   global.h, scheduler.h, software_timer.h, button.h,
 │   │   │          traffic_light.h, lcd.h, dht20.h, ui.h,
 │   │   │          fsm_main.h, fsm_automatic.h, fsm_manual.h, fsm_tuning.h
 │   │   ├── Src/   main.c and the corresponding .c files
-│   │   └── Startup/
+│   │   └── Startup/   startup_stm32f103rbtx.s
 │   ├── Drivers/                      STM32 HAL and CMSIS
-│   ├── co3009-traffic-light.ioc
-│   └── STM32F103RBTX_FLASH.ld
-├── docs/                             project documents and report
+│   ├── co3009-traffic-light.ioc      CubeMX configuration
+│   ├── co3009-traffic-light.launch   debug / flash configuration
+│   └── STM32F103RBTX_FLASH.ld        linker script
+├── diagrams/                         draw.io source and PNG figures
+├── docs/                             course announcement and the report (Result_CO3009.docx)
 ├── .gitignore
 └── README.md
 
@@ -54,9 +66,11 @@ co3009-traffic-light/                 (repository root)
 
 ## Build and flash
 
-1. `git clone` this repository.
+1. `git clone https://github.com/TakuHV/CO3009_traffic_light.git`
 2. STM32CubeIDE → **File → Open Projects from File System** → select the inner
-   `co3009-traffic-light` folder (the one containing the `.ioc` file).
+   `CO3009_traffic_light` folder (the one containing the `.ioc` file).
+   Use a workspace folder **outside** the repository (e.g. `D:\traffic_light\workspace`);
+   STM32CubeIDE refuses a workspace that is the project folder itself.
 3. Check the configuration: board NUCLEO-F103RB, **SYS → Debug: Serial Wire**.
 4. **Project → Clean**, then **Build** (Ctrl + B), then **Run** to flash the board.
 
@@ -85,6 +99,8 @@ LED LD2 blinks every 0.5 s while the scheduler is running.
 
 * `scheduler.c` – task array sorted by relative delay; `SCH_Update()` (TIM2, 10 ms) is O(1)
   and records ticks that arrive while the first task is already due, so periodic tasks do not drift.
+* `software_timer.c` – `timer_run()` subtracts the ticks really elapsed since its last call
+  (`SCH_Get_Tick()`), so light timings stay exact even when a task (e.g. a full LCD redraw) runs longer than 10 ms.
 * Modules: `software_timer`, `button` (debounce, press / hold / repeat), `traffic_light`
   (blocks two Greens), `dht20`, `lcd` (only changed characters are sent), `ui` (pop-ups).
 * State machines: `fsm_main` (mode dispatch), `fsm_automatic`, `fsm_manual`, `fsm_tuning`.
